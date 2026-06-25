@@ -1,13 +1,21 @@
 const { Builder, By, until } = require('selenium-webdriver');
+const chrome = require('selenium-webdriver/chrome');
 const assert = require('assert')
 
-describe("Dashbaord - Saucedemo.com", () => {
+describe("Dashboard - Saucedemo.com", () => {
     let driver;
 
+    beforeEach(async function () {
+        options = new chrome.Options();
+        options.addArguments('--headless');
+        driver = await new Builder().forBrowser('chrome').setChromeOptions(options).build();
+    })
+
+    afterEach(async function () {
+        await driver.quit()
+    })
 
     it('[Positive] See dashboard and sort name from Z-A', async function () {
-        driver = await new Builder().forBrowser('chrome').build();
-
         // Go to saucedemo
         await driver.get("https://www.saucedemo.com")
 
@@ -22,6 +30,5 @@ describe("Dashbaord - Saucedemo.com", () => {
         await driver.findElement(By.css('[data-test="product-sort-container"]')).click()
         await driver.findElement(By.css('[value="za"]')).click()
         await driver.findElement(By.id('item_3_title_link')).isDisplayed()
-        await driver.quit()
     })
 })
